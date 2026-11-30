@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Cliente - Refugio Exótico</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { 
+            margin: 0; 
+            background-color: #111827; 
+            background-image: radial-gradient(#1f2937 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #1f2937; 
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decoración vegetal lateral fija a la izquierda */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 140px;
+            height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 800' fill='%2315803d' opacity='0.35'%3E%3Cpath d='M10,0 Q30,100 10,200 T10,400 T10,600 T10,800' stroke='%2314532d' stroke-width='4' fill='none'/%3E%3Cpath d='M10,50 Q40,30 60,50 Q40,70 10,50' /%3E%3Cpath d='M10,150 Q50,130 70,160 Q45,180 10,150' /%3E%3Cpath d='M10,250 Q40,220 65,240 Q40,270 10,250' /%3E%3Cpath d='M10,380 Q55,350 75,380 Q50,400 10,380' /%3E%3Cpath d='M10,480 Q45,450 70,470 Q40,500 10,480' /%3E%3Cpath d='M10,620 Q50,590 75,610 Q45,640 10,620' /%3E%3Cpath d='M10,720 Q40,690 65,710 Q40,730 10,720' /%3E%3C/svg%3E");
+            background-repeat: repeat-y;
+            background-size: contain;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Decoración vegetal lateral fija a la derecha */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 140px;
+            height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 800' fill='%2315803d' opacity='0.35'%3E%3Cpath d='M90,0 Q70,100 90,200 T90,400 T90,600 T90,800' stroke='%2314532d' stroke-width='4' fill='none'/%3E%3Cpath d='M90,50 Q60,30 40,50 Q60,70 90,50' /%3E%3Cpath d='M90,150 Q50,130 30,160 Q55,180 90,150' /%3E%3Cpath d='M90,250 Q60,220 35,240 Q60,270 90,250' /%3E%3Cpath d='M90,380 Q45,350 25,380 Q50,400 90,380' /%3E%3Cpath d='M90,480 Q55,450 30,470 Q60,500 90,480' /%3E%3Cpath d='M90,620 Q50,590 25,610 Q55,640 90,620' /%3E%3Cpath d='M90,720 Q60,690 35,710 Q60,730 90,720' /%3E%3C/svg%3E");
+            background-repeat: repeat-y;
+            background-size: contain;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        header {
+            background: linear-gradient(135deg, #064e3b 0%, #14532d 100%);
+            color: #ffffff;
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            border-bottom: 3px solid #22c55e;
+        }
+        
+        header h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.5px; }
+        .user-meta { font-size: 0.9rem; opacity: 0.9; margin-top: 4px; }
+        
+        .btn-logout {
+            background: #b91c1c;
+            color: #fff;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+        .btn-logout:hover { background: #991b1b; }
+
+        main { 
+            max-width: 1100px; 
+            margin: 32px auto; 
+            padding: 0 24px; 
+            position: relative;
+            z-index: 2;
+        }
+
+        .summary-bar {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 18px 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-left: 5px solid #16a34a;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 24px;
+        }
+
+        .animal-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .animal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+        }
+
+        .animal-card.bloqueado {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+        }
+        
+        .animal-card.bloqueado:hover {
+            transform: none;
+        }
+
+        .animal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 12px;
+            gap: 8px;
+        }
+
+        .animal-card.bloqueado .animal-header {
+            border-bottom-color: #fecaca;
+        }
+
+        .animal-name { margin: 0; font-size: 1.25rem; color: #064e3b; }
+        .animal-card.bloqueado .animal-name { color: #991b1b; }
+
+        .badge-id {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .animal-card.bloqueado .badge-id {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+
+        .estado-no-disp {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .animal-details {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .animal-details span { color: #4b5563; }
+
+        .btn-adoptar {
+            display: block;
+            text-align: center;
+            background: #16a34a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.2s ease;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+        }
+        
+        .btn-adoptar:hover { background: #15803d; }
+
+        .btn-bloqueado {
+            display: block;
+            text-align: center;
+            background: #ef4444;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: not-allowed;
+            user-select: none;
+        }
+
+        .empty-state {
+            background: #ffffff;
+            padding: 36px;
+            border-radius: 14px;
+            text-align: center;
+            color: #4b5563;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        }
+
+        /* Ocultar enredaderas laterales en pantallas pequeñas para mejor usabilidad */
+        @media (max-width: 900px) {
+            body::before, body::after { display: none; }
+            main { padding: 0 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>🌿 Refugio Exótico — Panel de Cliente</h1>
+            <div class="user-meta">
+                Bienvenido, <strong>{{ nombre }}</strong> (ID: {{ usuario_id }} · Rol: {{ rol }})
+            </div>
+        </div>
+        <a class="btn-logout" href="/logout">Cerrar sesión</a>
+    </header>
+
+    <main>
+        <div class="summary-bar">
+            <div>
+                <strong>Animales registrados en el refugio:</strong> {{ animales|length }}
+            </div>
+            <div>
+                Selecciona <strong>Adoptar</strong> para ver requisitos; los animales adoptados se marcan en <strong style="color:#ef4444;">rojo</strong> como no disponibles.
+            </div>
+        </div>
+
+        {% if animales %}
+            <div class="cards-grid">
+                {% for a in animales %}
+                    {% set no_disponible = a.idanimal in animales_adoptados %}
+                    <article class="animal-card {% if no_disponible %}bloqueado{% endif %}">
+                        <div>
+                            <div class="animal-header">
+                                <h2 class="animal-name">{{ a.nombre }}</h2>
+                                <span class="badge-id">#{{ a.idanimal }}</span>
+                            </div>
+                            <ul class="animal-details" style="margin-top: 14px;">
+                                <li><span>Especie:</span> <strong>{{ a.nombre_especie if a.nombre_especie else a.idespecie }}</strong></li>
+                                <li><span>ID Rescatista:</span> <strong>{{ a.idrescatista }}</strong></li>
+                                <li><span>Edad estimada:</span> <strong>{{ a.edad_estimada_meses }} meses</strong></li>
+                                <li><span>Estado de salud:</span> <strong>{{ a.estado_salud }}</strong></li>
+                                <li>
+                                    <span>Disponibilidad:</span>
+                                    {% if no_disponible %}
+                                        <span class="estado-no-disp">No disponible (Adoptado)</span>
+                                    {% else %}
+                                        <strong style="color:#16a34a;">Disponible</strong>
+                                    {% endif %}
+                                </li>
+                            </ul>
+                        </div>
+
+                        {% if no_disponible %}
+                            <span class="btn-bloqueado" aria-disabled="true">No disponible</span>
+                        {% else %}
+                            <a class="btn-adoptar" href="/adoptar/{{ a.idanimal }}">Adoptar</a>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>Por el momento no hay animales disponibles para mostrar.</p>
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>

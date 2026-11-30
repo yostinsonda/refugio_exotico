@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animales - Refugio Exótico</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f1ed;
+            color: #333;
+            padding: 30px;
+        }
+        .barra-superior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .btn-logout {
+            background-color: #4f8a53;
+            color: #fff;
+            padding: 8px 14px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        th, td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #4f8a53;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fbf9;
+        }
+    </style>
+</head>
+<body>
+    <div class="barra-superior">
+        <div>
+            <h1>Registro de Animales - Refugio Exótico</h1>
+            <p>
+                <strong>Usuario:</strong> {{ nombre }} |
+                <strong>ID:</strong> {{ usuario_id }} |
+                <strong>Rol:</strong> {{ rol }}
+            </p>
+        </div>
+        <a href="/logout" class="btn-logout">Cerrar sesión</a>
+    </div>
+
+    {% if animales %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Animal</th>
+                    <th>Nombre</th>
+                    <th>ID Especie</th>
+                    <th>ID Rescatista</th>
+                    <th>Edad Estimada (meses)</th>
+                    <th>Estado de Salud</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in animales %}
+                    <tr>
+                        <td>{{ a.idanimal }}</td>
+                        <td>{{ a.nombre }}</td>
+                        <td>{{ a.idespecie }}</td>
+                        <td>{{ a.idrescatista }}</td>
+                        <td>{{ a.edad_estimada_meses }}</td>
+                        <td>{{ a.estado_salud }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay animales registrados en la tabla.</p>
+    {% endif %}
+</body>
+</html>

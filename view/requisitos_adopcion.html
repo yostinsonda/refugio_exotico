@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requisitos de Adopción - {{ animal.nombre }}</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #0b2619;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(34, 197, 94, 0.22), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.18), transparent 45%),
+                linear-gradient(160deg, #052e16 0%, #064e3b 55%, #0f172a 100%);
+            color: #1f2937;
+        }
+
+        header {
+            background: linear-gradient(135deg, #064e3b 0%, #14532d 100%);
+            color: #ffffff;
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 3px solid #22c55e;
+        }
+
+        header h1 { margin: 0; font-size: 1.35rem; }
+
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+
+        .btn-volver {
+            background: #ffffff;
+            color: #064e3b;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .btn-logout {
+            background: #b91c1c;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        main {
+            max-width: 1080px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .layout-adopcion {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .foto-card,
+        .panel-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+        }
+
+        .foto-card { text-align: center; }
+
+        .foto-card.bloqueada,
+        .panel-card.bloqueada {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+        }
+
+        .foto-card img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .foto-caption {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            color: #374151;
+        }
+
+        .animal-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 12px;
+            margin: 16px 0 22px;
+        }
+
+        .meta-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .meta-box small { display: block; color: #6b7280; font-size: 0.8rem; }
+        .meta-box strong { color: #111827; font-size: 0.98rem; }
+
+        .requisitos-lista {
+            padding-left: 20px;
+            margin: 12px 0 24px;
+            display: grid;
+            gap: 8px;
+            color: #374151;
+        }
+
+        .alerta-ok {
+            background: #dcfce7;
+            border: 1px solid #16a34a;
+            color: #14532d;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .btn-confirmar {
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-confirmar:hover { background: #15803d; }
+
+        .estado-bloqueado {
+            background: #ef4444;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        @media (max-width: 820px) {
+            .layout-adopcion { grid-template-columns: 1fr; }
+            .foto-card img { height: 240px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Requisitos de Adopción — {{ animal.nombre }}</h1>
+            <small>Cliente: <strong>{{ nombre }}</strong> (ID: {{ usuario_id }})</small>
+        </div>
+        <div class="header-actions">
+            <a class="btn-volver" href="/cliente">Volver al catálogo</a>
+            <a class="btn-logout" href="/logout">Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="layout-adopcion">
+            <aside class="foto-card {% if esta_adoptado %}bloqueada{% endif %}">
+                {% if imagen_animal %}
+    <img src="{{ url_for('media_img', filename=imagen_animal.replace('img/', '', 1)) }}" alt="Imagen de {{ animal.nombre }}">
+{% else %}
+    <p>Sin imagen para ID #{{ animal.idanimal }}</p>
+{% endif %}
+                <div class="foto-caption">
+                    <strong>{{ animal.nombre }}</strong> · ID #{{ animal.idanimal }}
+                </div>
+            </aside>
+
+            <section class="panel-card {% if esta_adoptado %}bloqueada{% endif %}">
+                <h2>Ficha del ejemplar</h2>
+
+                <div class="animal-meta">
+                    <div class="meta-box">
+                        <small>Especie</small>
+                        <strong>{{ animal.nombre_especie if animal.nombre_especie else animal.idespecie }}</strong>
+                    </div>
+                    <div class="meta-box">
+                        <small>Edad estimada</small>
+                        <strong>{{ animal.edad_estimada_meses }} meses</strong>
+                    </div>
+                    <div class="meta-box">
+                        <small>Estado de salud</small>
+                        <strong>{{ animal.estado_salud }}</strong>
+                    </div>
+                    <div class="meta-box">
+                        <small>ID Rescatista</small>
+                        <strong>{{ animal.idrescatista }}</strong>
+                    </div>
+                </div>
+
+                <h3>Requisitos para adoptar</h3>
+                <ul class="requisitos-lista">
+                    {% for req in requisitos %}
+                        <li>{{ req }}</li>
+                    {% endfor %}
+                </ul>
+
+                {% if mensaje_confirmacion %}
+                    <div class="alerta-ok">{{ mensaje_confirmacion }}</div>
+                {% endif %}
+
+                {% if esta_adoptado %}
+                    <span class="estado-bloqueado">No disponible (Adoptado)</span>
+                {% else %}
+                    <form method="POST">
+                        <button type="submit" class="btn-confirmar">Confirmar adopción</button>
+                    </form>
+                {% endif %}
+            </section>
+        </div>
+    </main>
+</body>
+</html>

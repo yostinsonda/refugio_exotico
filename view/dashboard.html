@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel - Refugio Exótico</title>
+</head>
+<body>
+    <h1>Panel Principal - Refugio Exótico</h1>
+
+    {% if nombre %}
+        <p><strong>Bienvenido/a:</strong> {{ nombre }}</p>
+    {% endif %}
+    <p><strong>ID de usuario:</strong> {{ usuario_id }}</p>
+    <p><strong>Rol:</strong> {{ rol }}</p>
+
+    {% if rol == 'administrador' %}
+        <p>Modo <strong>administrador</strong> activo.</p>
+    {% elif rol == 'cliente' %}
+        <p>Modo <strong>cliente</strong> activo.</p>
+    {% endif %}
+
+    <br>
+    <a href="/logout">Cerrar sesión</a>
+</body>
+</html>
